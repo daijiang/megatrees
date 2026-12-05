@@ -4,10 +4,21 @@ library(ape)
 # plant Smith & Brown 2018 ----
 load(rawConnection(RCurl::getBinaryURL("https://raw.githubusercontent.com/jinyizju/V.PhyloMaker/master/data/GBOTB.extended.rda")))
 
-## takes a while, commented out
-# tree_plant_otl = rtrees::add_root_info(tree = GBOTB.extended, classification = dplyr::filter(rtrees::classifications, taxon == "plant"))
-# usethis::use_data(tree_plant_otl, overwrite = T, compress = "xz")
-# tools::checkRdaFiles("data/tree_plant_otl.rda")
+## Root information (genus_family_root) of the plant trees needs rtrees >= 2.1.0
+## (about 1 s per tree), which
+## - reads intergeneric hybrids "X_Beruladium_procurrens" as nothogenus
+##   Beruladium. Before, the 14 "X_" tips of GBOTB.extended (Apiaceae, Rosaceae,
+##   Poaceae, orchids, ...) formed a genus "X", placed in Orchidaceae, whose basal
+##   node was near the angiosperm root (135.8 Ma) -- and so was Orchidaceae's.
+## - leaves a few stray tips (homonyms, misclassified or misplaced tips) out of a
+##   family's basal node: e.g. Nuttallia_rhizomata (a Loasaceae homonym) had put
+##   the Rosaceae basal node at Pentapetalae (123.7 Ma, now 94.6 Ma); 17 tips in
+##   12 families. See attr(tree_plant_otl$genus_family_root, "stray_tips").
+## The tree itself is unchanged: GBOTB.extended + add_root_info() reproduces
+## tree_plant_otl exactly.
+tree_plant_otl = rtrees::add_root_info(tree = GBOTB.extended, classification = dplyr::filter(rtrees::classifications, taxon == "plant"))
+usethis::use_data(tree_plant_otl, overwrite = T, compress = "xz")
+tools::checkRdaFiles("data/tree_plant_otl.rda")
 
 # plant Carruthers et al. 2026
 ## https://doi.org/10.1002/aps3.70092
@@ -75,6 +86,10 @@ wcvp_class = distinct(select(pt_1_taxon, genus, family)) |> mutate(taxon = "plan
 count(wcvp_class, genus) |> filter(n > 1) # 50 genera with >1 family in the source labels
 setdiff(wcvp_class$genus, plt_cls$genus) # character(0): nothing is actually missing
 anti_join(wcvp_class, plt_cls, by = c("genus", "family", "taxon")) # circumscription conflicts only
+## rtrees >= 2.1.0: stray tips are left out of family basal nodes. In this tree
+## they are misplaced tips (their label family agrees with rtrees::classifications),
+## e.g. Ilex_metabaptista put the Aquifoliaceae basal node at 144.4 Ma (now 17.3 Ma);
+## 32 tips in 23 families. See attr(pt_1_2$genus_family_root, "stray_tips").
 pt_1_2 = rtrees::add_root_info(pt_1, classification = filter(rtrees::classifications, taxon == "plant"))
 pt_1_2$genus_family_root |> View()
 tree_plant_Carruthers = pt_1_2
@@ -116,6 +131,19 @@ saveRDS(pt_multi, "pt_multi.rds")
 tree_plant_n100_Carruthers = readRDS("pt_multi.rds")
 usethis::use_data(tree_plant_n100_Carruthers, overwrite = T, compress = "xz")
 # this file was later manually uploaded to the GitHub repository as a release
+
+## To refresh only the root information of the plant trees (e.g. after a change
+## in rtrees::add_root_info() or rtrees::classifications) without downloading the
+## source trees again: add_root_info() leaves the tree itself unchanged.
+refresh_root_info = function(tr) {
+  tr$genus_family_root = NULL
+  rtrees::add_root_info(tr, classification = filter(rtrees::classifications, taxon == "plant"))
+}
+# tree_plant_otl = refresh_root_info(megatrees::tree_plant_otl)
+# tree_plant_Carruthers = refresh_root_info(megatrees::tree_plant_Carruthers)
+# tree_plant_n100_Carruthers = megatrees::get_tree_plant_n100_Carruthers()
+# tree_plant_n100_Carruthers = structure(lapply(tree_plant_n100_Carruthers, refresh_root_info),
+#                                        class = "multiPhylo")
 
 
 # fish tree of life ----plt_cls
