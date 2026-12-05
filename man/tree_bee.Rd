@@ -17,6 +17,6 @@ tree_bee
 The Maximum Likely Mega-tree of Bees from Bee Tree of Life
 }
 \references{
-Henríquez-Piskulich, P.; Hugall, A.F.; Stuart-Fox; D. 2023. A supermatrix phylogeny of the world’s bees (Hymenoptera: Anthophila). bioRxiv 2023.06.16.545281. doi.org/10.1101/2023.06.16.545281.
+Henríquez-Piskulich, P.; Hugall, A.F.; Stuart-Fox; D. 2023. A supermatrix phylogeny of the world’s bees (Hymenoptera: Anthophila). bioRxiv 2023.06.16.545281. \doi{10.1101/2023.06.16.545281}.
 }
 \keyword{datasets}

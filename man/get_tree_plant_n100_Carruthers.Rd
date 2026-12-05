@@ -4,7 +4,7 @@
 \alias{get_tree_plant_n100_Carruthers}
 \title{Get 100 randomly selected plant mega-trees (Carruthers et al.)}
 \source{
-\url{https://doi.org/10.1002/aps3.70092}; trees are archived at \url{https://doi.org/10.17605/OSF.IO/9TBHA}
+\doi{10.1002/aps3.70092}; trees are archived at \doi{10.17605/OSF.IO/9TBHA}
 }
 \usage{
 get_tree_plant_n100_Carruthers(force = FALSE)
@@ -26,7 +26,7 @@ Because of the large file size (~135 MB), this dataset is not bundled with
 the package and is downloaded and cached locally on first use.
 }
 \references{
-Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. https://doi.org/10.1002/aps3.70092
+Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. \doi{10.1002/aps3.70092}
 }
 \seealso{
 \code{\link{tree_plant_Carruthers}}

@@ -16,8 +16,8 @@
 #' This tree was based on Carruthers et al. (2026), which in turn was an update of the Smith and Brown (2018). It is the best (maximum likelihood) dated tree from the September 2026 release, cleaned to 117,924 binomial species tips.
 #'
 #' @format A phylogeny with class "phylo". It is also a list. Compare with a normal phylo object, it has another data frame `tree_plant_Carruthers$genus_family_root`, which provides the root nodes information for every unique genus and family in the phylogeny. Such information can be used to insert new tips onto the phylogeny later.
-#' @source https://doi.org/10.1002/aps3.70092; trees are archived at https://doi.org/10.17605/OSF.IO/9TBHA
-#' @references Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. https://doi.org/10.1002/aps3.70092
+#' @source \doi{10.1002/aps3.70092}; trees are archived at \doi{10.17605/OSF.IO/9TBHA}
+#' @references Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. \doi{10.1002/aps3.70092}
 #'
 "tree_plant_Carruthers"
 
@@ -39,7 +39,7 @@
 #'
 #' @format A phylogeny with class 'phylo'. Compare with a normal phylo object, each phylogeny has another data frame `genus_family_root`, which provides the root nodes information for every unique genus and family in the phylogeny. Such information can be used to insert new tips onto the phylogeny later.
 #' @source https://github.com/McTavishLab/AvesData/blob/main/Tree_versions/Aves_1.6/Clements2025/summary_dated_clements.nex
-#' @references E.J. McTavish,J.A. Gerbracht,M.T. Holder,M.J. Iliff,D. Lepage,P.C. Rasmussen,B.D. Redelings,L.L. Sánchez Reyes,& E.T. Miller,  A complete and dynamic tree of birds, Proc. Natl. Acad. Sci. U.S.A. 122 (18) e2409658122, https://doi.org/10.1073/pnas.2409658122 (2025).
+#' @references E.J. McTavish,J.A. Gerbracht,M.T. Holder,M.J. Iliff,D. Lepage,P.C. Rasmussen,B.D. Redelings,L.L. Sánchez Reyes,& E.T. Miller,  A complete and dynamic tree of birds, Proc. Natl. Acad. Sci. U.S.A. 122 (18) e2409658122, \doi{10.1073/pnas.2409658122} (2025).
 "tree_bird_McTavish"
 
 
@@ -47,7 +47,7 @@
 #'
 #' @format A maximum likely phylogeny with class "phylo". Compare with a normal phylo object, this phylogeny has another data frame `genus_family_root`, which provides the root nodes information for every unique genus and family in the phylogeny. Such information can be used to insert new tips onto the phylogeny later.
 #' @source http://beetreeoflife.org
-#' @references Henríquez-Piskulich, P.; Hugall, A.F.; Stuart-Fox; D. 2023. A supermatrix phylogeny of the world’s bees (Hymenoptera: Anthophila). bioRxiv 2023.06.16.545281. doi.org/10.1101/2023.06.16.545281.
+#' @references Henríquez-Piskulich, P.; Hugall, A.F.; Stuart-Fox; D. 2023. A supermatrix phylogeny of the world’s bees (Hymenoptera: Anthophila). bioRxiv 2023.06.16.545281. \doi{10.1101/2023.06.16.545281}.
 #'
 "tree_bee"
 

@@ -245,8 +245,8 @@ get_tree_shark_ray_n100 <- function(force = FALSE) {
 #' @return A \code{multiPhylo} object. Each phylogeny also has a data frame
 #'   \code{genus_family_root} with root node information for every unique genus
 #'   and family, which can be used to insert new tips onto the phylogeny later.
-#' @source \url{https://doi.org/10.1002/aps3.70092}; trees are archived at \url{https://doi.org/10.17605/OSF.IO/9TBHA}
-#' @references Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. https://doi.org/10.1002/aps3.70092
+#' @source \doi{10.1002/aps3.70092}; trees are archived at \doi{10.17605/OSF.IO/9TBHA}
+#' @references Carruthers, T., Baker, W. J., Eiserhardt, W. L., Forest, F., Zuntini, A. R., Miller, J. T., & Smith, S. A. (2026). A large phylogenetic tree for euphyllophytes. Applications in Plant Sciences, e70092. \doi{10.1002/aps3.70092}
 #' @seealso \code{\link{tree_plant_Carruthers}}
 #' @export
 get_tree_plant_n100_Carruthers <- function(force = FALSE) {
